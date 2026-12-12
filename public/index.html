@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>المجلس — لعبة الأسئلة بين فريقين</title>
+  <meta name="description" content="٣٦ سؤالاً، ٦ فئات، فريقان. الشاشة للوحة والجوالات للإجابة بمسح رمز QR.">
+  <link rel="stylesheet" href="/ui.css">
+</head>
+<body>
+  <div class="bar"><b>المجلس</b><span>نسخة تجريبية — كل الفئات مجانية الحين</span></div>
+  <div class="wrap">
+    <section class="hero">
+      <div>
+        <h1>اللمّة <em>تتنافس</em></h1>
+        <p class="lead">افتحوا اللعبة على التلفزيون، وكل واحد يمسح الرمز بجواله ويجاوب من مكانه. فريقان، ٣٦ سؤالاً، وكرت أحمر يقلب الجولة.</p>
+        <a class="btn red big" href="/host.html">افتح غرفة على الشاشة</a>
+      </div>
+      <form class="ticket" id="join" novalidate>
+        <span class="sticker s1" id="st1"></span><span class="sticker s2" id="st2"></span><span class="sticker s3" id="st3"></span>
+        <h2>معك كود؟</h2>
+        <div class="field"><span>كود الغرفة</span><input id="code" maxlength="8" dir="ltr" autocapitalize="characters" autocomplete="off" placeholder="AB3K7"></div>
+        <button class="btn dark" type="submit">ادخل من الجوال</button>
+      </form>
+    </section>
+
+    <section class="how" aria-label="طريقة اللعب">
+      <div><div class="n">١</div><h3>افتح الشاشة</h3><p>تطلع لكم غرفة بكود، ورمز QR لكل فريق.</p></div>
+      <div><div class="n">٢</div><h3>امسحوا الرمز</h3><p>كل لاعب يدخل فريقه من جواله بدون تحميل ولا حساب.</p></div>
+      <div><div class="n">٣</div><h3>جاوبوا</h3><p>الشاشة تعرض اللوحة والسؤال، والجوال فيه أزرار الإجابة.</p></div>
+    </section>
+
+    <section class="rules">
+      <div class="rule card-red"><h3>الكرت الأحمر</h3><p>مرة واحدة لكل فريق. تلعبونه قبل اختيار السؤال، والمنافس يخسر دورين متتاليين.</p></div>
+      <div class="rule"><h3>قاعدة الـ٤٠٠</h3><p>إذا جاوبتم سؤال الـ٦٠٠ صح تاخذون مكافأة ٤٠٠. المقدّم يقدر يغيّرها إلى خصم من المنافس.</p></div>
+    </section>
+
+    <h2 class="display">الفئات</h2>
+    <div class="cats-strip" id="cats" aria-live="polite"></div>
+    <footer class="foot">اسم اللعبة مؤقت · الأسئلة تجريبية وتُراجع قبل الإطلاق</footer>
+  </div>
+  <script src="/landing.js" type="module"></script>
+</body>
+</html>

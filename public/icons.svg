@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+<!-- Category icons: 64x64, flat fills from the poster palette, 3px ink outline. -->
+
+<symbol id="i-geo" viewBox="0 0 64 64">
+  <circle stroke="#17130e" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" cx="32" cy="32" r="25" fill="#0e6d69"/>
+  <path stroke="#17130e" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" d="M16 24c5-5 11-4 13 1s-3 8-1 12-6 7-9 3-6-10-3-16z" fill="#efb021"/>
+  <path stroke="#17130e" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" d="M38 14c6 0 12 4 14 10-5 1-6 5-10 5s-7-8-4-15z" fill="#efb021"/>
+  <path stroke="#17130e" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" d="M40 38c5-2 9 1 10 5-3 6-8 9-13 8 2-4-1-9 3-13z" fill="#efb021"/>
+</symbol>
+
+<symbol id="i-history" viewBox="0 0 64 64">
+  <rect stroke="#17130e" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" x="9" y="9" width="46" height="9" fill="#efb021"/>
+  <path stroke="#17130e" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" d="M13 18h38v5H13z" fill="#fbf4e2"/>
+  <path stroke="#17130e" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" d="M16 23h7v25h-7zM28.5 23h7v25h-7zM41 23h7v25h-7z" fill="#fbf4e2"/>
+  <rect stroke="#17130e" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" x="9" y="48" width="46" height="8" fill="#efb021"/>
+</symbol>
+
+<symbol id="i-science" viewBox="0 0 64 64">
+  <path stroke="#17130e" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" d="M25 8h14v4h-3v14l15 24c2 4 0 8-5 8H18c-5 0-7-4-5-8l15-24V12h-3z" fill="#fbf4e2"/>
+  <path stroke="#17130e" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" d="M20 42h24l7 12c1 2 0 4-3 4H16c-3 0-4-2-3-4z" fill="#d8381d"/>
+  <circle stroke="#17130e" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" cx="30" cy="48" r="2.5" fill="#fbf4e2"/><circle stroke="#17130e" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" cx="38" cy="52" r="2" fill="#fbf4e2"/>
+</symbol>
+
+<symbol id="i-sports" viewBox="0 0 64 64">
+  <circle stroke="#17130e" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" cx="32" cy="32" r="25" fill="#fbf4e2"/>
+  <path stroke="#17130e" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" d="M32 21l10 7-4 12H26l-4-12z" fill="#17130e"/>
+  <path fill="none" stroke="#17130e" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" d="M32 21V8M42 28l13-4M38 40l8 11M26 40l-8 11M22 28L9 24"/>
+</symbol>
+
+<symbol id="i-arabic" viewBox="0 0 64 64">
+  <path stroke="#17130e" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" d="M44 5l15 15-8 8-15-15z" fill="#d8381d"/>
+  <path stroke="#17130e" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" d="M36 13l15 15-27 27c-3 3-8 4-14 5 1-6 2-11 5-14z" fill="#efb021"/>
+  <path stroke="#17130e" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" d="M10 60l9-9" fill="none"/>
+  <path stroke="#17130e" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" d="M24 28l12 12" fill="none"/>
+</symbol>
+
+<symbol id="i-tech" viewBox="0 0 64 64">
+  <rect stroke="#17130e" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" x="8" y="10" width="48" height="33" rx="3" fill="#0e6d69"/>
+  <path fill="none" stroke="#fbf4e2" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" d="M25 21l-7 6 7 6M39 21l7 6-7 6M35 19l-6 16"/>
+  <path stroke="#17130e" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" d="M4 50h56l-4 6H8z" fill="#efb021"/>
+  <path stroke="#17130e" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" d="M26 43h12v7H26z" fill="#fbf4e2"/>
+</symbol>
+
+<symbol id="i-food" viewBox="0 0 64 64">
+  <path stroke="#17130e" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" d="M10 44a22 22 0 0 1 44 0z" fill="#efb021"/>
+  <circle stroke="#17130e" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" cx="32" cy="18" r="4" fill="#fbf4e2"/>
+  <path stroke="#17130e" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" d="M6 44h52v4a6 6 0 0 1-6 6H12a6 6 0 0 1-6-6z" fill="#d8381d"/>
+  <path fill="none" stroke="#fbf4e2" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" d="M20 34a13 13 0 0 1 8-10"/>
+</symbol>
+
+<symbol id="i-general" viewBox="0 0 64 64">
+  <path stroke="#17130e" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" d="M32 5a19 19 0 0 1 11 34v6H21v-6A19 19 0 0 1 32 5z" fill="#efb021"/>
+  <path stroke="#17130e" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" d="M22 45h20v5H22zM25 50h14v5c0 2-2 4-4 4h-6c-2 0-4-2-4-4z" fill="#fbf4e2"/>
+  <path fill="none" stroke="#17130e" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" d="M26 24c0-4 3-6 6-6M32 27v13"/>
+  <path fill="none" stroke="#17130e" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" d="M25 31l7 5 7-5"/>
+</symbol>
+
+<symbol id="i-gulf" viewBox="0 0 64 64">
+  <path stroke="#17130e" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" d="M31 6v36H28V10z" fill="#17130e"/>
+  <path stroke="#17130e" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" d="M33 8c10 6 17 18 18 32H33z" fill="#fbf4e2"/>
+  <path stroke="#17130e" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" d="M29 14C21 22 15 31 13 40h16z" fill="#d8381d"/>
+  <path stroke="#17130e" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" d="M5 42h54c-2 8-8 13-16 13H20c-8 0-13-5-15-13z" fill="#0e6d69"/>
+  <path fill="none" stroke="#0e6d69" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" d="M6 59q5-4 10 0t10 0 10 0 10 0 10 0"/>
+</symbol>
+
+<symbol id="i-animals" viewBox="0 0 64 64">
+  <ellipse stroke="#17130e" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" cx="32" cy="43" rx="15" ry="12" fill="#efb021"/>
+  <ellipse stroke="#17130e" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" cx="14" cy="28" rx="6" ry="8" transform="rotate(-20 14 28)" fill="#efb021"/>
+  <ellipse stroke="#17130e" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" cx="26" cy="15" rx="6" ry="8" transform="rotate(-6 26 15)" fill="#efb021"/>
+  <ellipse stroke="#17130e" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" cx="40" cy="15" rx="6" ry="8" transform="rotate(6 40 15)" fill="#efb021"/>
+  <ellipse stroke="#17130e" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" cx="52" cy="28" rx="6" ry="8" transform="rotate(20 52 28)" fill="#efb021"/>
+</symbol>
+
+<symbol id="i-space" viewBox="0 0 64 64">
+  <path fill="none" stroke="#17130e" stroke-width="9" stroke-linejoin="round" stroke-linecap="round" d="M8 44C-1 36 15 22 36 18c20-3 31 1 26 9" opacity="0"/>
+  <circle stroke="#17130e" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" cx="32" cy="32" r="17" fill="#d8381d"/>
+  <path stroke="#fbf4e2" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" d="M20 25c6-3 14-3 22 0M17 35c9-3 20-3 30 0" fill="none"/>
+  <ellipse fill="none" stroke="#17130e" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" cx="32" cy="34" rx="29" ry="9" transform="rotate(-18 32 34)"/>
+  <path stroke="#17130e" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" d="M52 8l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#efb021"/>
+</symbol>
+
+<symbol id="i-islamic" viewBox="0 0 64 64">
+  <path stroke="#17130e" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" d="M40 6a27 27 0 1 0 0 52 22 22 0 1 1 0-52z" fill="#efb021"/>
+  <path stroke="#17130e" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" d="M47 22l3 7 7 1-5 5 1 8-6-4-6 4 1-8-5-5 7-1z" fill="#0e6d69"/>
+</symbol>
+
+<symbol id="i-movies" viewBox="0 0 64 64">
+  <rect stroke="#17130e" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" x="6" y="26" width="52" height="31" fill="#17130e"/>
+  <path stroke="#17130e" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" d="M6 26l-1-10 52-8 1 10z" fill="#fbf4e2"/>
+  <path stroke="#17130e" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" d="M13 15l9 11M26 13l9 11M39 11l9 11"/>
+  <path stroke="#17130e" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" d="M26 34l14 8-14 8z" fill="#efb021"/>
+</symbol>
+
+<symbol id="i-games" viewBox="0 0 64 64">
+  <path stroke="#17130e" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" d="M16 20h32c8 0 12 7 14 18l1 8c1 6-5 9-10 5l-7-7H18l-7 7c-5 4-11 1-10-5l1-8c2-11 6-18 14-18z" fill="#5b3a8a"/>
+  <path stroke="#fbf4e2" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" d="M20 27v12M14 33h12" fill="none"/>
+  <circle stroke="#17130e" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" cx="43" cy="30" r="3.5" fill="#efb021"/><circle stroke="#17130e" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" cx="50" cy="36" r="3.5" fill="#d8381d"/>
+</symbol>
+
+<symbol id="i-math" viewBox="0 0 64 64">
+  <rect stroke="#17130e" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" x="10" y="6" width="44" height="52" rx="4" fill="#fbf4e2"/>
+  <rect stroke="#17130e" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" x="16" y="12" width="32" height="12" fill="#0e6d69"/>
+  <circle stroke="#17130e" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" cx="22" cy="35" r="3.5" fill="#efb021"/><circle stroke="#17130e" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" cx="32" cy="35" r="3.5" fill="#efb021"/><circle stroke="#17130e" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" cx="42" cy="35" r="3.5" fill="#efb021"/>
+  <circle stroke="#17130e" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" cx="22" cy="46" r="3.5" fill="#efb021"/><circle stroke="#17130e" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" cx="32" cy="46" r="3.5" fill="#efb021"/><rect stroke="#17130e" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" x="37" y="42" width="10" height="9" rx="3" fill="#d8381d"/>
+</symbol>
+
+<symbol id="i-flags" viewBox="0 0 64 64">
+  <path stroke="#17130e" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" d="M14 6v52" fill="none"/>
+  <path stroke="#17130e" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" d="M14 9c9-5 15 4 26-1v26c-11 5-17-4-26 1z" fill="#d8381d"/>
+  <path stroke="#17130e" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" d="M14 9c9-5 15 4 26-1v8c-11 5-17-4-26 1z" fill="#fbf4e2"/>
+</symbol>
+
+<symbol id="i-landmarks" viewBox="0 0 64 64">
+  <path stroke="#17130e" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" d="M4 54 28 14l24 40z" fill="#efb021"/>
+  <path stroke="#17130e" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" d="M34 54 48 30l14 24z" fill="#0e6d69"/>
+  <circle stroke="#17130e" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" cx="50" cy="12" r="6" fill="#d8381d"/>
+</symbol>
+
+<symbol id="i-redcard" viewBox="0 0 64 64">
+  <rect stroke="#17130e" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" x="16" y="6" width="32" height="52" rx="4" fill="#d8381d" transform="rotate(8 32 32)"/>
+</symbol>
+</svg>

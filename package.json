@@ -1,0 +1,12 @@
+{
+  "name": "majlis-game",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Two-team trivia game backend (temporary name) with a coming-soon front end",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "start": "node server/index.js",
+    "test": "node --test \"test/*.test.js\""
+  }
+}
