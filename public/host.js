@@ -1,11 +1,11 @@
-import { h, api, icon, nf, LETTERS, say, connect, resolvedBetween, outcomeText, qrSvg } from '/common.js';
+import { h, api, icon, nf, LETTERS, say, connect, resolvedBetween, outcomeText, qrSvg, CARD_INFO, cardUsable, hintRefresh, hpBar, setHp, codeSlots, startClock, finaleNote } from '/common.js';
 
 const app = document.getElementById('app');
 let session = JSON.parse(localStorage.getItem('majlis-host') || 'null'); // {code, token}
 let state = null, cats = [], info = { lanUrls: [], publicUrl: null };
 let activeTeam = 'A', picks = { A: [], B: [] };
 let lastCurrent = null, reveal = null, revealTimer = null, clockTimer = null, screenAnswer = false, error = '';
-let es = null;
+let es = null, hintTimer = null;
 
 const catName = (id) => cats.find((c) => c.id === id)?.name ?? id;
 
@@ -22,7 +22,7 @@ function enter(code, token) {
   error = '';
   es?.close();
   es = connect(code, token, onState);
-  es.onerror = () => { if (!state) leave(); }; // room vanished (server restart / expiry)
+  es.onGone = () => leave(); // room vanished (server restart / expiry)
 }
 
 function leave() {
@@ -38,7 +38,7 @@ function onState(s) {
     clearTimeout(revealTimer);
     revealTimer = setTimeout(() => { reveal = null; render(); }, 4200);
   }
-  lastCurrent = s.current;
+  if (!s.current || s.current.options) lastCurrent = s.current; // keep the last revealable question
   s.recv = Date.now();
   state = s;
   render();
@@ -53,8 +53,12 @@ function setup() {
   const bonus = h('select', {},
     h('option', { value: 'add' }, 'مكافأة +٤٠٠ للفريق'), h('option', { value: 'deduct' }, 'خصم ٤٠٠ من المنافس'));
   const secs = h('select', {}, ...[20, 30, 45, 60].map((n) => h('option', { value: n, selected: n === 30 }, `${n} ثانية`)));
+  const onOff = (on) => h('select', {}, h('option', { value: 'on', selected: on }, 'شغّال'), h('option', { value: 'off', selected: !on }, 'مطفي'));
+  const auction = onOff(false), predictions = onOff(true), cards = onOff(true), traps = onOff(true);
+  const finale = h('select', {}, ...[['none', 'بدون'], ['monster', 'الوحش (الكل ضد وحش)'], ['escape', 'غرفة الهروب'], ['random', 'عشوائي']].map(([v, t]) => h('option', { value: v }, t)));
   const go = () => act(api('/api/rooms', { method: 'POST', body: {
     hostName: 'الشاشة', teamNames: { A: tA.value, B: tB.value }, bonusMode: bonus.value, answerSeconds: Number(secs.value),
+    auction: auction.value === 'on', predictions: predictions.value === 'on', cards: cards.value === 'on', traps: traps.value === 'on', finale: finale.value,
   } }).then((r) => enter(r.code, r.token)));
   return h('div', {},
     topBar(),
@@ -65,6 +69,11 @@ function setup() {
         h('div', { class: 'field' }, h('span', {}, 'اسم الفريق الثاني'), tB),
         h('div', { class: 'field' }, h('span', {}, 'قاعدة الـ٤٠٠ (بعد سؤال الـ٦٠٠)'), bonus),
         h('div', { class: 'field' }, h('span', {}, 'وقت الإجابة'), secs),
+        h('div', { class: 'field' }, h('span', {}, 'المزاد السري على أسئلة الـ٦٠٠'), auction),
+        h('div', { class: 'field' }, h('span', {}, 'تحدي التوقع (الفريق المنتظر يتوقع)'), predictions),
+        h('div', { class: 'field' }, h('span', {}, 'كروت القوة (٣ إجابات صح ورا بعض)'), cards),
+        h('div', { class: 'field' }, h('span', {}, 'الفخاخ (فخّان لكل فريق على خانات الخصم)'), traps),
+        h('div', { class: 'field' }, h('span', {}, 'الجولة الختامية بعد اللوحة'), finale),
         h('button', { class: 'btn big', onclick: go }, 'افتح الغرفة'),
         h('p', { class: 'err' }, error))));
 }
@@ -129,7 +138,16 @@ function plates(s) {
   };
   return h('div', { class: 'teams' }, ['A', 'B'].map((t) => h('div', { class: `plate ${t}${turnTeam === t ? ' on' : ''}` },
     h('span', { class: 'nm' }, s.teams[t].name), h('span', { class: 'sc' }, nf.format(s.teams[t].score)),
-    h('small', {}, red(t)))));
+    h('small', {}, red(t)),
+    s.config.cards ? cardRow(s, t) : null)));
+}
+
+function cardRow(s, t) {
+  const tm = s.teams[t];
+  const play = (card) => act(api(`/api/rooms/${s.code}/card`, { method: 'POST', token: session.token, body: { card, team: t } }).then((r) => onState(r.state)));
+  return h('div', { class: 'cardrow' },
+    tm.cards.map((c) => h('button', { class: 'gcard', title: CARD_INFO[c].hint, disabled: !cardUsable(s, t, c), onclick: () => play(c) }, CARD_INFO[c].name)),
+    h('span', { class: 'streak', title: 'إجابات صح ورا بعض' }, [0, 1, 2].map((i) => h('i', { class: i < tm.streak ? 'on' : '' }))));
 }
 
 function board(s) {
@@ -145,15 +163,18 @@ function board(s) {
     })));
 }
 
+const BID_MS = 15000;
+
 function stage(s) {
   clearInterval(clockTimer);
   const c = s.current;
   if (!c && !reveal) return null;
+  const bidding = c?.status === 'bidding';
   const q = c || reveal.question;
   const clock = h('div', { class: 'clock' }, h('i'));
   const bar = clock.firstChild;
   if (c) {
-    const total = s.config.answerSeconds * 1000;
+    const total = bidding ? BID_MS : s.config.answerSeconds * 1000;
     const tick = () => {
       const left = c.deadline - (s.serverTime + (Date.now() - s.recv));
       bar.style.transform = `scaleX(${Math.max(0, Math.min(1, left / total))})`;
@@ -162,18 +183,76 @@ function stage(s) {
     tick(); clockTimer = setInterval(tick, 100);
   }
   const answer = (i) => act(api(`/api/rooms/${s.code}/answer`, { method: 'POST', token: session.token, body: { choice: i } }).then((r) => onState(r.state)));
+  const phones = (t) => s.players.filter((p) => p.team === t).length;
+  // A team with no phones joined can answer on the big screen.
+  const noPhones = c && !bidding ? phones(c.team) === 0 : false;
   const out = reveal && !c ? outcomeText(reveal) : null;
-  return h('section', { class: 'stage' },
-    h('div', { class: 'meta' }, h('span', { class: 'who' }, icon(q.questionId.split(':')[0]), c ? `دور ${s.teams[c.team].name}` : reveal.teamName), h('span', { class: 'pts' }, nf.format(q.points ?? s.board.find((x) => x.id === q.questionId)?.points ?? ''))),
+  const catId = q.questionId.split(':')[0];
+  const pts = nf.format(q.points ?? s.board.find((x) => x.id === q.questionId)?.points ?? '');
+  const head = h('div', { class: 'meta' },
+    h('span', { class: 'who' }, icon(catId), c ? (bidding ? 'مزاد سري' : `دور ${s.teams[c.team].name}`) : reveal.teamName),
+    h('span', { class: 'pts' }, c && c.prize != null && c.prize !== c.points ? `${nf.format(c.prize)} ← ${pts}` : pts));
+
+  if (bidding) {
+    return h('section', { class: 'stage' }, head,
+      h('div', { class: 'q' }, 'اكتبوا رهانكم من الجوال — السؤال يطلع بعد المزاد'),
+      h('div', { class: 'bids' }, ['A', 'B'].map((t) => h('div', { class: `bid ${t}${c.bidsIn[t] ? ' in' : ''}` },
+        h('b', {}, s.teams[t].name), c.bidsIn[t] ? 'رهن ✓' : 'يفكّر…',
+        phones(t) === 0 ? bidBox(s, t) : null))),
+      clock);
+  }
+
+  const badges = c ? [
+    c.bid ? `رهان ${nf.format(c.bid)}` : '', c.doubled ? 'جوكر ×٢' : '', c.steal ? 'فرصة ثانية — نص القيمة' : '', c.stolen ? 'سرقوا السؤال' : '',
+  ].filter(Boolean) : [];
+  return h('section', { class: 'stage' }, head,
+    badges.length ? h('div', { class: 'badges' }, badges.map((b) => h('span', { class: 'badge' }, b))) : null,
     h('div', { class: 'q' }, q.text),
     q.img ? h('img', { class: 'qimg', src: q.img, alt: 'صورة السؤال' }) : null,
+    c?.hints ? h('ol', { class: 'hints' }, c.hints.map((t) => h('li', {}, t)),
+      h('li', { class: 'more' }, `تلميحات ${c.hints.length}/${c.hintsTotal} — كل ما تأخرتوا نقصت الجائزة`)) : null,
     c ? clock : null,
     h('div', { class: 'opts' }, q.options.map((o, i) => {
-      const cls = reveal && !c ? (i === reveal.result.answer ? ' right' : ' wrong') : '';
-      return h('button', { class: `opt${cls}`, disabled: !c || !screenAnswer, onclick: () => answer(i) }, h('span', { class: 'ltr' }, LETTERS[i]), o);
+      const cls = reveal && !c ? (i === reveal.result.answer ? ' right' : ' wrong') : (c?.removed.includes(i) ? ' gone' : '');
+      return h('button', { class: `opt${cls}`, disabled: !c || c.removed.includes(i) || !(screenAnswer || noPhones), onclick: () => answer(i) }, h('span', { class: 'ltr' }, LETTERS[i]), o);
     })),
     out ? h('div', { class: `reveal ${out.ok ? 'ok' : 'no'}` }, out.text) : null,
-    c ? h('p', { class: 'muted' }, h('button', { class: 'btn dark', onclick: () => { screenAnswer = !screenAnswer; render(); } }, screenAnswer ? 'الإجابة من الجوال' : 'بدون جوال؟ جاوبوا من الشاشة')) : null);
+    c && !noPhones ? h('p', { class: 'muted' }, h('button', { class: 'btn dark', onclick: () => { screenAnswer = !screenAnswer; render(); } }, screenAnswer ? 'الإجابة من الجوال' : 'بدون جوال؟ جاوبوا من الشاشة')) : null);
+}
+
+function bidBox(s, t) {
+  const input = h('input', { type: 'number', min: 0, max: s.teams[t].score, value: 0, inputMode: 'numeric' });
+  return h('div', { class: 'bidbox' }, input, h('button', { class: 'btn', onclick: () => act(api(`/api/rooms/${s.code}/bid`, { method: 'POST', token: session.token, body: { amount: Number(input.value), team: t } }).then((r) => onState(r.state))) }, 'ثبّت'));
+}
+
+function finaleScreen(s) {
+  const f = s.finale;
+  const clock = h('div', { class: 'clock' }, h('i'));
+  if (f.type === 'monster') {
+    const bar = hpBar(f); setHp(bar, f);
+    if (f.deadline) clockTimer = startClock(clock, s, f.deadline, s.config.answerSeconds * 1000);
+    return h('main', { class: 'wrap' }, plates(s),
+      h('section', { class: 'stage monster' },
+        h('div', { class: 'meta' }, h('span', { class: 'who' }, 'الوحش! كل الفرق ضده'), h('span', { class: 'pts' }, `الجولة ${nf.format(f.round + 1)} من ${nf.format(f.rounds)}`)),
+        bar,
+        f.question ? [
+          h('div', { class: 'q' }, f.question.text),
+          clock,
+          h('div', { class: 'opts' }, f.question.options.map((o, i) => h('div', { class: 'opt', role: 'listitem' }, h('span', { class: 'ltr' }, LETTERS[i]), o))),
+          h('div', { class: 'bids' }, ['A', 'B'].map((t) => h('div', { class: `bid ${t}${f.answered[t] ? ' in' : ''}` }, h('b', {}, s.teams[t].name), f.answered[t] ? 'جاوبوا ✓' : 'يفكّرون…'))),
+          h('p', { class: 'muted' }, `صح = ضربة ${nf.format(f.question.points / 2)} · غلط = الوحش يسرق ١٠٠ ويعالج نفسه`),
+        ] : null,
+        h('ul', { class: 'events' }, f.events.slice().reverse().map((e) => h('li', { class: e.correct ? 'ok' : 'no' },
+          `${s.teams[e.team].name}: ${e.correct ? `ضربة -${nf.format(e.amount)}` : `الوحش سرق ${nf.format(e.amount)}`}`)))));
+  }
+  clockTimer = startClock(clock, s, f.deadline, 150000);
+  return h('main', { class: 'wrap' }, plates(s),
+    h('section', { class: 'stage escape' },
+      h('div', { class: 'meta' }, h('span', { class: 'who' }, 'غرفة الهروب'), h('span', { class: 'pts' }, '١٠٠٠')),
+      h('div', { class: 'q' }, 'افتحوا الصندوق! أجيبوا ٤ أسئلة من جوالاتكم — كل جواب يكشف رقماً من الكود'),
+      clock,
+      h('div', { class: 'bids' }, ['A', 'B'].map((t) => h('div', { class: `bid ${t}` },
+        h('b', {}, s.teams[t].name), codeSlots(f.revealed[t], f.total), `${f.progress[t]} / ${f.total}`)))));
 }
 
 function playing(s) {
@@ -185,16 +264,17 @@ function playing(s) {
 function finished(s) {
   const w = s.winner;
   return h('main', { class: 'wrap' }, plates(s),
-    h('div', { class: 'winner' }, h('h2', {}, w === 'tie' ? 'تعادل!' : `الفوز لـ ${s.teams[w].name}`),
+    h('div', { class: 'winner' }, h('h2', {}, w === 'tie' ? 'تعادل!' : `الفوز لـ ${s.teams[w].name}`), h('p', {}, finaleNote(s)),
       h('p', {}, h('button', { class: 'btn dark big', onclick: leave }, 'جولة جديدة'))),
     board(s));
 }
 
 function render() {
-  clearInterval(clockTimer);
+  clearInterval(clockTimer); clearTimeout(hintTimer);
   if (!session || !state) { app.replaceChildren(setup()); return; }
   const s = state;
-  const body = s.phase === 'finished' ? finished(s) : s.phase === 'playing' ? playing(s) : lobby(s);
+  hintTimer = hintRefresh(s, session.token, (n) => { n.recv = Date.now(); state = n; render(); });
+  const body = s.phase === 'finished' ? finished(s) : s.phase === 'finale' ? finaleScreen(s) : s.phase === 'playing' ? playing(s) : lobby(s);
   app.replaceChildren(topBar(), body);
 }
 

@@ -28,7 +28,7 @@ test('health, categories, plans and security headers', async () => {
   const h = await call('/api/health');
   assert.equal(h.status, 200);
   assert.equal(h.headers.get('x-content-type-options'), 'nosniff');
-  assert.equal((await call('/api/categories')).body.length, 17);
+  assert.equal((await call('/api/categories')).body.length, 22);
   const plans = (await call('/api/plans')).body;
   assert.deepEqual(plans.map((p) => p.priceBHD), [0, 4.5, 7.5, 10]);
   assert.equal(plans[3].gamesPerWeek, null);

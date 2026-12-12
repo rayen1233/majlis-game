@@ -192,3 +192,41 @@ html, body { overflow-x: clip; }
 .qimg { display: block; width: min(100%, 360px); aspect-ratio: 3 / 2; object-fit: contain; background: var(--cream); border: 3px solid var(--cream); box-shadow: 6px 6px 0 var(--gold); margin: 6px 0 16px; }
 .pad .qimg { width: 100%; box-shadow: 4px 4px 0 var(--gold); }
 @media (min-width: 900px) { .stage .qimg { float: inline-end; margin: 0 0 12px 24px; width: 320px; } .stage .opts, .stage .clock { clear: both; } }
+.lobby + h2 { margin-top: 32px; }
+
+/* ---- new mechanics: cards, hints, bids, badges, prediction ---- */
+.cardrow { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 8px; padding-inline-start: 14px; }
+.gcard { background: var(--teal); color: var(--cream); border: 2px solid var(--ink); box-shadow: 3px 3px 0 var(--ink); padding: 4px 10px; font-weight: 700; font-size: .9rem; cursor: pointer; display: grid; text-align: start; }
+.gcard small { font-weight: 400; font-size: .7rem; opacity: .85; }
+.gcard:disabled { background: var(--paper-2); color: var(--ink-2); box-shadow: none; border-style: dashed; cursor: not-allowed; }
+.streak { display: inline-flex; gap: 4px; margin-inline-start: auto; }
+.streak i { width: 14px; height: 14px; border: 2px solid var(--ink); background: transparent; transform: rotate(45deg); }
+.streak i.on { background: var(--gold); }
+.badges { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.badge { background: var(--gold); color: var(--ink); border: 2px solid var(--cream); padding: 0 10px; font-weight: 700; transform: rotate(-1.5deg); }
+.hints { margin: 0 0 16px; padding-inline-start: 1.6rem; font-size: clamp(1.1rem, 2.4vw, 1.8rem); font-weight: 700; display: grid; gap: 6px; }
+.hints li { padding: 4px 10px; background: #2a2418; border-inline-start: 6px solid var(--gold); }
+.hints li.more { background: none; border-inline-start-color: transparent; list-style: none; font-size: .85rem; color: var(--gold); }
+.opt.gone { opacity: .2; text-decoration: line-through; }
+.bids { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 16px 0; }
+.bid { border: 3px solid var(--cream); padding: 14px; display: grid; gap: 6px; font-weight: 700; font-size: 1.3rem; text-align: center; }
+.bid.in { background: var(--ok); }
+.bid b { font-family: var(--display); font-size: 1.8rem; }
+.bidbox { display: grid; gap: 10px; justify-items: center; margin: 12px 0; }
+.bidbox input { text-align: center; font-size: 1.6rem; width: min(260px, 100%); }
+.quick { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
+.predict { margin-top: 18px; padding-top: 12px; border-top: 3px dashed var(--cream); text-align: center; }
+.predict p { font-weight: 700; margin: 0 0 8px; }
+.board.trapping .cell:not(.taken):not(:disabled) { outline: 3px dashed var(--red); outline-offset: -4px; }
+.cell.trapped { background: var(--red); color: var(--cream); }
+
+/* ---- finale: monster + escape room ---- */
+.hp { position: relative; height: 38px; background: #3a3225; border: 3px solid var(--cream); margin: 12px 0; }
+.hp i { display: block; height: 100%; background: var(--red); transition: width .5s; }
+.hp b { position: absolute; inset: 0; display: grid; place-items: center; font-family: var(--display); font-size: 1.3rem; color: var(--cream); }
+.events { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 4px; font-weight: 700; }
+.events li.ok { color: #7be39a; } .events li.no { color: #ff8f78; }
+.code-slots { display: flex; gap: 8px; justify-content: center; margin: 8px 0; direction: ltr; }
+.slot { width: 3.2rem; height: 3.8rem; display: grid; place-items: center; border: 3px solid var(--cream); font-family: var(--display); font-size: 2.2rem; color: var(--gold); }
+.slot.on { background: var(--gold); color: var(--ink); }
+.stage .opt[role="listitem"] { cursor: default; }

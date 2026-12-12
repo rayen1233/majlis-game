@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 import { dirname, join, normalize, extname } from 'node:path';
 import {
   GameError, RULES, createRoom, join as joinRoom, chooseCategories, pickQuestion,
-  submitAnswer, useRedCard, publicView, tick, playerOf, CATEGORIES,
+  submitAnswer, useRedCard, publicView, tick, playerOf, CATEGORIES, placeBid, predict, playCard, setTrap, finaleAnswer,
 } from './engine.js';
 import { networkInterfaces } from 'node:os';
 import { Store, PLANS } from './store.js';
@@ -191,6 +191,7 @@ export function createApp({
       const room = createRoom({
         hostName: b.hostName, teamNames: b.teamNames ?? {},
         bonusMode: b.bonusMode ?? 'add', answerSeconds: b.answerSeconds,
+        auction: b.auction === true, predictions: b.predictions !== false, cards: b.cards !== false, traps: b.traps !== false, finale: b.finale ?? 'none',
       }, now);
       if (!trial && !store.consumeGame(dev, now)) {
         throw new GameError(402, 'weekly_limit', 'Weekly game limit reached for your plan');
@@ -213,9 +214,10 @@ export function createApp({
       if (m === 'GET' && action === 'events') {
         if (token) playerOf(room, token);
         res.writeHead(200, {
-          'Content-Type': 'text/event-stream', 'Cache-Control': 'no-store',
-          Connection: 'keep-alive', ...SECURITY_HEADERS,
+          'Content-Type': 'text/event-stream', 'Cache-Control': 'no-cache, no-transform',
+          Connection: 'keep-alive', 'X-Accel-Buffering': 'no', ...SECURITY_HEADERS,
         });
+        res.write(`: ${' '.repeat(2048)}\n\n`); // push past proxy buffers
         const sub = { res, token };
         if (!subs.has(room.code)) subs.set(room.code, new Set());
         subs.get(room.code).add(sub);
@@ -236,6 +238,16 @@ export function createApp({
           pickQuestion(room, token, String(b.questionId), now);
         } else if (action === 'answer') {
           result = submitAnswer(room, token, b.choice, now);
+        } else if (action === 'bid') {
+          placeBid(room, token, b.amount, now, b.team);
+        } else if (action === 'finale') {
+          finaleAnswer(room, token, b.choice, now, b.team);
+        } else if (action === 'trap') {
+          setTrap(room, token, String(b.questionId), now, b.team);
+        } else if (action === 'predict') {
+          predict(room, token, b.guess, now);
+        } else if (action === 'card') {
+          playCard(room, token, String(b.card), now, b.team);
         } else if (action === 'redcard') {
           useRedCard(room, token, now);
         } else {

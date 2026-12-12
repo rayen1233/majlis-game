@@ -116,6 +116,11 @@
   <circle stroke="#17130e" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" cx="50" cy="12" r="6" fill="#d8381d"/>
 </symbol>
 
+<symbol id="i-ladder" viewBox="0 0 64 64">
+  <path stroke="#17130e" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" d="M8 56h14V42h14V28h14V14h6v44z" fill="#efb021"/>
+  <path stroke="#17130e" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" d="M8 56h14V42H8z" fill="#fbf4e2"/><path stroke="#17130e" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" d="M22 42h14V28H22z" fill="#fbf4e2"/><path stroke="#17130e" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" d="M36 28h14V14H36z" fill="#d8381d"/>
+</symbol>
+
 <symbol id="i-redcard" viewBox="0 0 64 64">
   <rect stroke="#17130e" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" x="16" y="6" width="32" height="52" rx="4" fill="#d8381d" transform="rotate(8 32 32)"/>
 </symbol>
